@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operación con matrices</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/operaciones.css">
+
+    <script src="js/matrices.js" defer></script>
+    <script src="js/interfaz.js" defer></script>
+</head>
+
+<body class="pagina-operacion">
+
+    <div class="luz luz-morada"></div>
+    <div class="luz luz-azul"></div>
+
+    <main class="contenedor-operacion">
+
+        <header class="barra-superior">
+            <button class="boton-regresar" onclick="window.location.href='index.html'">
+                ← Menú principal
+            </button>
+
+            <div>
+                <p class="etiqueta">Calculadora de matrices</p>
+                <h1 id="titulo-operacion">Operación</h1>
+            </div>
+        </header>
+
+        <nav class="menu-operaciones-interno">
+            <button class="opcion-rapida" data-operacion="suma">A + B</button>
+            <button class="opcion-rapida" data-operacion="resta">A − B</button>
+            <button class="opcion-rapida" data-operacion="multiplicacion">A × B</button>
+            <button class="opcion-rapida" data-operacion="inversa">A⁻¹</button>
+            <button class="opcion-rapida" data-operacion="determinante">|A|</button>
+            <button class="opcion-rapida" data-operacion="gauss">Gauss</button>
+        </nav>
+
+        <section class="configuracion">
+            <p id="instruccion-operacion">
+                Selecciona el tamaño de la matriz e ingresa los valores.
+            </p>
+
+            <div class="selectores" id="selectores-tamano"></div>
+
+            <div class="acciones-memoria" id="acciones-memoria"></div>
+        </section>
+
+        <section class="area-matrices" id="area-matrices"></section>
+
+        <section class="acciones">
+            <button id="boton-calcular" class="boton-principal">
+                Calcular resultado
+            </button>
+
+            <button id="boton-limpiar" class="boton-secundario">
+                Limpiar valores
+            </button>
+        </section>
+
+        <section class="panel-resultado" id="panel-resultado">
+            <div class="resultado-encabezado">
+                <h2>Resultado</h2>
+                <span id="tipo-resultado"></span>
+            </div>
+
+            <div id="resultado" class="resultado-vacio">
+                Aquí aparecerá el resultado de la operación.
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

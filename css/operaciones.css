@@ -1,0 +1,458 @@
+.pagina-operacion {
+    position: relative;
+    min-height: 100vh;
+    padding: 38px 24px;
+    overflow-x: hidden;
+}
+
+.contenedor-operacion {
+    width: min(1240px, 100%);
+    margin: 0 auto;
+    background: rgba(28, 29, 37, 0.94);
+    border: 1px solid var(--borde);
+    border-radius: 30px;
+    padding: 38px 44px 44px;
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 24px 55px var(--sombra);
+}
+
+.barra-superior {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    margin-bottom: 34px;
+}
+
+.barra-superior h1 {
+    font-size: clamp(1.9rem, 4vw, 2.55rem);
+    background: linear-gradient(90deg, #ffffff, #cbcfff);
+    color: transparent;
+    background-clip: text;
+}
+
+.barra-superior .etiqueta {
+    margin-bottom: 3px;
+}
+
+.boton-regresar {
+    background: #363743;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: var(--texto);
+    padding: 12px 20px;
+    border-radius: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.boton-regresar:hover {
+    background: #4b405d;
+}
+
+.configuracion {
+    background: rgba(41, 42, 52, 0.82);
+    border-radius: 20px;
+    padding: 22px 25px;
+    margin-bottom: 30px;
+}
+
+.configuracion p {
+    color: var(--texto-suave);
+    margin-bottom: 18px;
+}
+
+.selectores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.grupo-selector {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.grupo-selector label {
+    color: #dadbea;
+    font-size: 0.91rem;
+}
+
+.grupo-selector select {
+    background: #171820;
+    color: var(--texto);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 8px 11px;
+    font-family: inherit;
+    outline: none;
+}
+
+.area-matrices {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+    flex-wrap: wrap;
+    margin: 28px 0 33px;
+}
+
+.bloque-matriz {
+    background: rgba(39, 40, 50, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 20px;
+    padding: 19px 22px 23px;
+}
+
+.bloque-matriz h2 {
+    font-size: 1.05rem;
+    text-align: center;
+    margin-bottom: 15px;
+    color: #dbdcff;
+}
+
+.matriz {
+    display: grid;
+    gap: 8px;
+    padding: 11px;
+    border-left: 3px solid #9a65ec;
+    border-right: 3px solid #9a65ec;
+    border-radius: 10px;
+}
+
+.celda-matriz {
+    width: 62px;
+    height: 48px;
+    background: #14151d;
+    color: #fbfbff;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 1rem;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.celda-matriz:focus {
+    border-color: #aa63f2;
+    box-shadow: 0 0 0 3px rgba(171, 83, 237, 0.17);
+}
+
+.simbolo-operacion {
+    font-size: 2.3rem;
+    font-weight: 500;
+    color: #c3c5db;
+}
+
+.acciones {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 34px;
+}
+
+.boton-principal,
+.boton-secundario {
+    border: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 13px 26px;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.boton-principal {
+    color: white;
+    background: linear-gradient(115deg, #7937bd, #3d72c7);
+}
+
+.boton-principal:hover {
+    transform: translateY(-2px);
+}
+
+.boton-secundario {
+    color: #ebecf6;
+    background: #40414c;
+}
+
+.boton-secundario:hover {
+    background: #525461;
+}
+
+.panel-resultado {
+    background: rgba(38, 39, 48, 0.83);
+    min-height: 150px;
+    border-radius: 20px;
+    padding: 22px 27px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.resultado-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 18px;
+}
+
+.resultado-encabezado h2 {
+    font-size: 1.17rem;
+}
+
+#tipo-resultado {
+    font-size: 0.78rem;
+    background: rgba(147, 78, 213, 0.25);
+    color: #d9bcff;
+    border-radius: 20px;
+    padding: 5px 12px;
+}
+
+.resultado-vacio {
+    color: #9295aa;
+}
+
+.matriz-resultado {
+    display: inline-grid;
+    gap: 8px;
+    padding: 10px 15px;
+    border-left: 3px solid #39bcec;
+    border-right: 3px solid #39bcec;
+    border-radius: 10px;
+}
+
+.celda-resultado {
+    min-width: 65px;
+    min-height: 43px;
+    padding: 9px;
+    background: #161720;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #f4f5ff;
+}
+
+.resultado-numero {
+    font-size: 2.1rem;
+    font-weight: 600;
+    color: #e9ddff;
+}
+
+.mensaje-error {
+    color: #ffadb7;
+    background: rgba(210, 48, 72, 0.13);
+    border: 1px solid rgba(232, 77, 100, 0.28);
+    padding: 13px 17px;
+    border-radius: 12px;
+}
+
+@media (max-width: 680px) {
+    .contenedor-operacion {
+        padding: 27px 16px;
+        border-radius: 22px;
+    }
+
+    .barra-superior {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .celda-matriz {
+        width: 52px;
+        height: 44px;
+    }
+
+    .acciones {
+        flex-direction: column;
+    }
+}
+/* -------------------------------------------------------
+   Menú interno de operaciones
+------------------------------------------------------- */
+
+.menu-operaciones-interno {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+    padding: 12px;
+    background: rgba(36, 37, 47, 0.72);
+    border-radius: 17px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.opcion-rapida {
+    flex: 1;
+    min-width: 92px;
+    background: #30313c;
+    border: 1px solid transparent;
+    color: #dadcea;
+    border-radius: 12px;
+    padding: 11px 15px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.opcion-rapida:hover {
+    background: #414251;
+    color: white;
+}
+
+.opcion-rapida.activa {
+    background: linear-gradient(115deg, rgba(121, 55, 189, 0.62), rgba(61, 114, 199, 0.52));
+    border-color: rgba(177, 113, 244, 0.55);
+    color: white;
+}
+
+/* -------------------------------------------------------
+   Campos para dimensiones libres
+------------------------------------------------------- */
+
+.campo-dimension {
+    width: 74px;
+    background: #171820;
+    color: var(--texto);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    padding: 9px 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    text-align: center;
+    outline: none;
+}
+
+.campo-dimension:focus {
+    border-color: #aa63f2;
+    box-shadow: 0 0 0 3px rgba(171, 83, 237, 0.17);
+}
+
+.boton-actualizar {
+    color: #f3f3ff;
+    background: #4b405d;
+    border: 1px solid rgba(174, 92, 239, 0.35);
+    border-radius: 11px;
+    padding: 9px 18px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.boton-actualizar:hover {
+    background: #653f8c;
+}
+
+/* -------------------------------------------------------
+   Botones para reutilizar matrices guardadas
+------------------------------------------------------- */
+
+.acciones-memoria {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 11px;
+    margin-top: 21px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.titulo-memoria {
+    width: 100%;
+    color: #9295aa;
+    font-size: 0.85rem;
+    margin-bottom: 2px;
+}
+
+.boton-memoria {
+    background: rgba(121, 55, 189, 0.18);
+    color: #e2ccff;
+    border: 1px solid rgba(171, 100, 238, 0.34);
+    border-radius: 11px;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.boton-memoria:hover:not(:disabled) {
+    background: rgba(121, 55, 189, 0.36);
+    border-color: rgba(185, 118, 245, 0.7);
+}
+
+.boton-memoria:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+}
+
+/* -------------------------------------------------------
+   Herramientas de cada matriz
+------------------------------------------------------- */
+
+.encabezado-matriz {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.encabezado-matriz h2 {
+    margin-bottom: 0;
+}
+
+.herramientas-matriz {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+}
+
+.boton-mini {
+    background: #373945;
+    color: #e6e7f5;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 0.77rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.boton-mini:hover:not(:disabled) {
+    background: #55406e;
+}
+
+.boton-mini:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+}
+
+
+
+@media (max-width: 680px) {
+    .menu-operaciones-interno {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .opcion-rapida {
+        min-width: 0;
+    }
+
+    .selectores {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .boton-actualizar {
+        width: 100%;
+    }
+}

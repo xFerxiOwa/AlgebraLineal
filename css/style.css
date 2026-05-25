@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --fondo: #090a11;
+    --panel: rgba(29, 30, 38, 0.92);
+    --tarjeta: rgba(42, 43, 53, 0.94);
+    --tarjeta-hover: rgba(53, 54, 68, 0.98);
+    --borde: rgba(255, 255, 255, 0.09);
+    --texto: #f1f2ff;
+    --texto-suave: #b3b5c5;
+    --morado: #a832e8;
+    --azul: #19b9ff;
+    --boton: #575965;
+    --boton-hover: #7535ae;
+    --sombra: rgba(0, 0, 0, 0.42);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    min-height: 100vh;
+}
+
+.pagina-menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 46px 24px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.luz {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(95px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.luz-morada {
+    width: 480px;
+    height: 480px;
+    background-color: rgba(166, 44, 228, 0.56);
+    top: -130px;
+    left: -100px;
+}
+
+.luz-azul {
+    width: 470px;
+    height: 470px;
+    background-color: rgba(16, 171, 230, 0.42);
+    right: -120px;
+    bottom: -120px;
+}
+
+.contenedor-menu {
+    width: min(1100px, 100%);
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 30px;
+    padding: 54px 58px 58px;
+    box-shadow: 0 24px 55px var(--sombra);
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(12px);
+}
+
+.encabezado-menu {
+    text-align: center;
+    margin-bottom: 44px;
+}
+
+.etiqueta {
+    color: #aa7df5;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.encabezado-menu h1 {
+    font-size: clamp(2.8rem, 6vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 14px;
+    background: linear-gradient(90deg, #ffffff, #c9cbff);
+    color: transparent;
+    background-clip: text;
+}
+
+.descripcion {
+    color: var(--texto-suave);
+    font-size: 1rem;
+}
+
+.rejilla-operaciones {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.tarjeta-operacion {
+    min-height: 270px;
+    background: var(--tarjeta);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 24px;
+    padding: 30px 27px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.tarjeta-operacion:hover {
+    transform: translateY(-7px);
+    background: var(--tarjeta-hover);
+    border-color: rgba(174, 92, 239, 0.42);
+}
+
+.tarjeta-operacion:hover .boton-ingresar {
+    background: var(--boton-hover);
+}
+
+.circulo-decorativo {
+    width: 105px;
+    height: 105px;
+    position: absolute;
+    right: -22px;
+    top: -25px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.055);
+}
+
+.icono-operacion {
+    height: 56px;
+    display: flex;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: 600;
+    color: #fafaff;
+    margin-bottom: 17px;
+}
+
+.tarjeta-operacion h2 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+}
+
+.tarjeta-operacion p {
+    min-height: 52px;
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    line-height: 1.52;
+    margin-bottom: 16px;
+}
+
+.boton-ingresar {
+    font-family: inherit;
+    color: #f3f3ff;
+    font-weight: 500;
+    background: var(--boton);
+    border: none;
+    padding: 9px 19px;
+    border-radius: 22px;
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+@media (max-width: 900px) {
+    .contenedor-menu {
+        padding: 45px 32px;
+    }
+
+    .rejilla-operaciones {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .pagina-menu {
+        padding: 22px 14px;
+    }
+
+    .contenedor-menu {
+        padding: 36px 18px;
+        border-radius: 23px;
+    }
+
+    .rejilla-operaciones {
+        grid-template-columns: 1fr;
+    }
+}
